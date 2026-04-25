@@ -37,7 +37,14 @@ Invoke via `/ipsearch` in Claude Code, or trigger naturally with prompts like:
 
 ## Data Sources
 
-Uses 15+ free, no-auth-required OSINT sources including db-ip.com, ipinfo.io, Shodan InternetDB, AbuseIPDB, SecurityTrails, VirusTotal, crt.sh, and regional RIR WHOIS databases.
+Uses 15+ OSINT sources including db-ip.com, ipinfo.io, Shodan InternetDB, AbuseIPDB, SecurityTrails, VirusTotal, crt.sh, and regional RIR WHOIS databases. The default path uses free/public lookups first; several enrichment sources are freemium, quota-limited, or account-gated. See `TOOLBELT.md` for access notes and artifact structure.
+
+## Structure
+
+| File | Purpose |
+|------|---------|
+| `SKILL.md` | Investigation methodology and report guidance |
+| `TOOLBELT.md` | Source registry, access/cost expectations, local commands, artifact contract |
 
 ## License
 
