@@ -11,6 +11,12 @@ Five-phase IP intelligence methodology that goes far beyond basic geolocation. P
 
 **Core principle:** An IP address is an entry point into a web of infrastructure relationships. Every lookup should produce new pivot points. Stop when you run out of pivots, not when you get a city name.
 
+## Companion Files
+
+| File | Use |
+|------|-----|
+| `TOOLBELT.md` | Source registry, access/cost expectations, artifact contract, and tool ownership policy |
+
 ## When to Use
 
 - IP address to investigate (website visitor, API caller, suspicious traffic, email header)
@@ -103,6 +109,8 @@ If ping succeeds but ALL ports return closed/filtered, you have a **dark host**.
 ## Phase 1 -- Broad Parallel Lookups
 
 Hit ALL of these simultaneously (parallel tool calls). Speed matters -- cast the widest net first.
+
+Use `TOOLBELT.md` before querying paid, account-gated, or rate-limited services. The default path is free/public-source first, with account-gated sources used as enrichment.
 
 ### Tier 1: Always Hit (free, no auth, reliable)
 
@@ -389,23 +397,23 @@ When one lookup reveals new data, pivot to expand the investigation:
 
 ## Source Priority & Reliability
 
-| Priority | Source | Reliability | Best Signal |
-|----------|--------|-------------|-------------|
-| 1 | **db-ip.com** | High | Richest org tag, connection type, threat level |
-| 2 | **ipinfo.io/json** | High | Clean JSON, ASN, org, hostname |
-| 3 | **Shodan InternetDB** | High | Open ports, CVEs, hostnames -- no API key |
-| 4 | **ip-api.com** | High | Mobile/proxy/hosting flags (note: 403s WebFetch sometimes) |
-| 5 | **RIR WHOIS** (ARIN/RIPE/APNIC) | Authoritative | Network name, CIDR, abuse contact, allocation date |
-| 6 | **bgp.he.net** | High | ASN topology, prefix list, peer relationships |
-| 7 | **SecurityTrails** | High | Passive DNS, historical A records (50 free queries) |
-| 8 | **AbuseIPDB** | Medium | Abuse history (scrape often blocked) |
-| 9 | **GreyNoise** | Medium | Scanner/noise classification (50 free/week) |
-| 10 | **KeyCDN Geo** | Medium | Coordinates, provider name |
-| 11 | **urlscan.io** | Medium | Hosted websites, network requests |
-| 12 | **crt.sh** | Medium | Certificate history, subdomain discovery |
-| 13 | **VirusTotal** | Medium | Passive DNS + malware associations |
-| 14 | **IPQualityScore** | Low | Fraud score (usually blocks automated fetches) |
-| 15 | **Scamalytics** | Low | Fraud risk (usually blocks automated fetches) |
+| Priority | Source | Access | Reliability | Best Signal |
+|----------|--------|--------|-------------|-------------|
+| 1 | **db-ip.com** | Freemium | High | Richest org tag, connection type, threat level |
+| 2 | **ipinfo.io/json** | Freemium | High | Clean JSON, ASN, org, hostname |
+| 3 | **Shodan InternetDB** | Free public API | High | Open ports, CVEs, hostnames -- no API key |
+| 4 | **ip-api.com** | Free non-commercial / paid pro | High | Mobile/proxy/hosting flags (note: 403s WebFetch sometimes) |
+| 5 | **RIR WHOIS/RDAP** (ARIN/RIPE/APNIC) | Free public | Authoritative | Network name, CIDR, abuse contact, allocation date |
+| 6 | **bgp.he.net** | Free public | High | ASN topology, prefix list, peer relationships |
+| 7 | **SecurityTrails** | Account/freemium | High | Passive DNS, historical A records |
+| 8 | **AbuseIPDB** | Freemium | Medium | Abuse history (scrape often blocked) |
+| 9 | **GreyNoise** | Freemium | Medium | Scanner/noise classification |
+| 10 | **KeyCDN Geo** | Free public tool | Medium | Coordinates, provider name |
+| 11 | **urlscan.io** | Freemium | Medium | Hosted websites, network requests |
+| 12 | **crt.sh** | Free public | Medium | Certificate history, subdomain discovery |
+| 13 | **VirusTotal** | Freemium | Medium | Passive DNS + malware associations |
+| 14 | **IPQualityScore** | Freemium | Low | Fraud score (usually blocks automated fetches) |
+| 15 | **Scamalytics** | Freemium | Low | Fraud risk (usually blocks automated fetches) |
 
 ---
 
